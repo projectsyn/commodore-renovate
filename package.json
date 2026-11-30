@@ -36,7 +36,7 @@
     "@vitest/coverage-v8": "5.1.1",
     "bunyan": "1.8.15",
     "cross-env": "10.1.0",
-    "nock": "15.0.6",
+    "nock": "15.0.7",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.1",
     "vite": "^8.3.5",
