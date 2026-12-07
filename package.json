@@ -28,9 +28,9 @@
     "typescript": "^7.0.0"
   },
   "devDependencies": {
-    "@babel/core": "8.1.4",
-    "@babel/preset-env": "8.1.4",
-    "@babel/preset-typescript": "8.0.7",
+    "@babel/core": "8.1.5",
+    "@babel/preset-env": "8.1.5",
+    "@babel/preset-typescript": "8.1.5",
     "@ls-lint/ls-lint": "2.3.2",
     "@types/bunyan": "1.8.11",
     "@vitest/coverage-v8": "5.1.2",
