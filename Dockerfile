@@ -1,4 +1,4 @@
-FROM ghcr.io/containerbase/base:14.56.0@sha256:77cfffb2493ea9a8a3488fe434209c725f4c3f239e4e4e2098f2a9840cd52f89 AS base
+FROM ghcr.io/containerbase/base:14.70.10@sha256:cb13bd12a3185bf045e8b39218e1636ce9cb467f113fc5f57834b1257e6c1747 AS base
 
 LABEL name="commodore-renovate"
 LABEL org.opencontainers.image.source="https://github.com/projectsyn/commodore-renovate" \
