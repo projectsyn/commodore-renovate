@@ -25,9 +25,19 @@ api.set('commodore-helm', commodoreHelm);
 AllManagersListLiteral.push('commodore');
 AllManagersListLiteral.push('commodore-docker');
 AllManagersListLiteral.push('commodore-helm');
-managerDefaultConfigs['commodore'] = commodore.defaultConfig;
-managerDefaultConfigs['commodore-docker'] = commodoreDocker.defaultConfig;
-managerDefaultConfigs['commodore-helm'] = commodoreHelm.defaultConfig;
+
+managerDefaultConfigs['commodore'] = {
+  displayName: 'commodore',
+  defaultConfig: commodore.defaultConfig,
+};
+managerDefaultConfigs['commodore-docker'] = {
+  displayName: 'commodore-docker',
+  defaultConfig: commodoreDocker.defaultConfig,
+};
+managerDefaultConfigs['commodore-helm'] = {
+  displayName: 'commodore-helm',
+  defaultConfig: commodoreHelm.defaultConfig,
+};
 
 // Patch renovate option validation to accept `commodore.extraConfig`
 // parameter.
@@ -38,12 +48,20 @@ options.push({
   description: 'Extra configuration file for commodore manager',
   type: 'string',
   default: '',
+  //@ts-ignore Needed because our patches to AllManagersListLiteral aren't
+  //reflected in the type definitions exported by renovate and we want this
+  //option to be available in the commodore manager options.
+  parents: ['commodore'],
 });
 options.push({
   name: 'globalRepoURL',
   description: 'URL of the global repo for the commodore manager',
   type: 'string',
   default: '',
+  //@ts-ignore Needed because our patches to AllManagersListLiteral aren't
+  //reflected in the type definitions exported by renovate and we want this
+  //option to be available in the commodore manager options.
+  parents: ['commodore'],
 });
 options.push({
   name: 'tenantId',
@@ -51,6 +69,10 @@ options.push({
     'Tenant ID. This must match the tenant the repo is belonging to.',
   type: 'string',
   default: '',
+  //@ts-ignore Needed because our patches to AllManagersListLiteral aren't
+  //reflected in the type definitions exported by renovate and we want this
+  //option to be available in the commodore manager options.
+  parents: ['commodore'],
 });
 options.push({
   name: 'lieutenantURL',
@@ -58,12 +80,20 @@ options.push({
     'URL of Lieutenant API. Used to fetch cluster facts when renovating tenant repos.',
   type: 'string',
   default: '',
+  //@ts-ignore Needed because our patches to AllManagersListLiteral aren't
+  //reflected in the type definitions exported by renovate and we want this
+  //option to be available in the commodore manager options.
+  parents: ['commodore'],
 });
 options.push({
   name: 'lieutenantTokenEnvVar',
   description: 'Environment variable to read the Lieutenant API token from.',
   type: 'string',
   default: 'LIEUTENANT_API_TOKEN',
+  //@ts-ignore Needed because our patches to AllManagersListLiteral aren't
+  //reflected in the type definitions exported by renovate and we want this
+  //option to be available in the commodore manager options.
+  parents: ['commodore'],
 });
 
 function cleanupGlobalRepos() {
